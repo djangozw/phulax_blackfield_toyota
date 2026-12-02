@@ -69,7 +69,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="py-6 text-center">
           <p className="text-xs text-primary-foreground/60">
-            © {new Date().getFullYear()} BLACKFIELD Toyota Genuine Parts. All rights reserved.
+            © 2027 BLACKFIELD Toyota Genuine Parts. All rights reserved.
           </p>
         </div>
       </div>
