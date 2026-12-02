@@ -1,73 +1,38 @@
-# Welcome to your Lovable project
+# Blackfield Toyota Website Template
 
-## Project info
+This React, TypeScript, and Vite project is a reusable starting point for business websites. This repository is enabled as a GitHub template.
 
-**URL**: https://lovable.dev/projects/4f7284c5-109a-485c-993d-32474635155d
+## Create a Website
 
-## How can I edit this code?
+1. On GitHub, choose **Use this template** > **Create a new repository**. Give the new website its own repository name.
+2. Clone your new repository and install dependencies:
 
-There are several ways of editing your application.
+	```sh
+	git clone https://github.com/<your-account>/<your-new-repository>.git
+	cd <your-new-repository>
+	npm ci
+	```
 
-**Use Lovable**
+3. Start the local development server with `npm run dev` (in PowerShell, use `npm.cmd run dev` if script execution is restricted).
+4. Replace the sample branding, contact details, services, catalogue, and images before publishing.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/4f7284c5-109a-485c-993d-32474635155d) and start prompting.
+Main customization points:
 
-Changes made via Lovable will be committed automatically to this repo.
+- `src/components/Navigation.tsx`, `Hero.tsx`, and `Footer.tsx` for branding and navigation
+- `src/components/Services.tsx`, `Catalogue.tsx`, and `Contact.tsx` for business content
+- `src/assets/` for logos and photography
+- `src/index.css` and `src/App.css` for colors and styling
+- `index.html` for the browser title and page metadata
 
-**Use your preferred IDE**
+Check a production build with `npm run build` (in PowerShell, `npm.cmd run build`).
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Deploy From GitHub to Cloudflare Pages
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Create a separate Cloudflare Pages project for each new website:
 
-Follow these steps:
+1. In Cloudflare, open **Workers & Pages** > **Create application** > **Pages** > **Connect to Git**.
+2. Authorize the Cloudflare Pages GitHub app if prompted, then select the new website repository.
+3. Set the production branch to `main`, framework preset to **React (Vite)**, build command to `npm run build`, and output directory to `dist`.
+4. Choose **Save and Deploy**.
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/4f7284c5-109a-485c-993d-32474635155d) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Cloudflare provides a `*.pages.dev` address. Each push to `main` automatically builds and deploys the latest version. Repeat these steps once for every repository created from this template.
